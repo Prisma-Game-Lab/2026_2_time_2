@@ -18,6 +18,7 @@ public class OSManager : MonoBehaviour
     [SerializeField] private GameObject audioPlayerWindowPrefab;
     [Tooltip("Caixa de senha das pastas bloqueadas (precisa ter o PasswordPromptUI).")]
     [SerializeField] private GameObject passwordPromptPrefab;
+    [SerializeField] private GameObject videoPlayerWindowPrefab;
 
     [Header("Novos arquivos de texto")]
     [Tooltip("Ícone dos arquivos criados pelo jogador (ex.: txtPlaceHolder).")]
@@ -141,6 +142,10 @@ public class OSManager : MonoBehaviour
         {
             OpenApp(appFile);
         }
+        else if (item is VirtualVideoFile videoFile)
+        {
+            OpenVideoFile(videoFile);
+        }
     }
 
     /// <summary>
@@ -198,6 +203,13 @@ public class OSManager : MonoBehaviour
         GameObject windowObj = Instantiate(audioPlayerWindowPrefab, windowsContainer);
         windowObj.transform.SetAsLastSibling();
         windowObj.GetComponent<AudioPlayerWindowUI>().Setup(file);
+    }
+
+    private void OpenVideoFile(VirtualVideoFile file)
+    {
+        GameObject windowObj = Instantiate(videoPlayerWindowPrefab, windowsContainer);
+        windowObj.transform.SetAsLastSibling();
+        windowObj.GetComponent<VideoPlayerWindowUI>().Setup(file);
     }
 
     private void OpenApp(VirtualAppFile app)
