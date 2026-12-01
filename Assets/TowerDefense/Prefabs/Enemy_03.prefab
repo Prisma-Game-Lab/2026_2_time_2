@@ -163,11 +163,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   vida: 25
-  velocidade: 0.6
-  dano: 4
+  velocidade: 1.6
+  dano: 5
   distanciaAtaque: 0.8
   barraVida: {fileID: 5069963850669405207}
-  recompensa: 15
+  recompensa: 10
 --- !u!1001 &3854716863697823730
 PrefabInstance:
   m_ObjectHideFlags: 0

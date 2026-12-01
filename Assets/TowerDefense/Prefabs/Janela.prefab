@@ -50,7 +50,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   telaVitoria: {fileID: 7145398384380549459}
   telaDerrota: {fileID: 1920744840183374347}
-  dinheiroInicial: 100
+  dinheiroInicial: 120
   contadorDinheiro: {fileID: 5344491701259280997}
 --- !u!1 &564785331305740639
 GameObject:

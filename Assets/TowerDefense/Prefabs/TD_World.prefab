@@ -679,7 +679,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af5ea0da181dc8a43a2de4acb6c68cb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vida: 50
+  vida: 45
   barraVida: {fileID: 1156781929820013575}
 --- !u!1 &3829622622261822740
 GameObject:
@@ -1004,22 +1004,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   waves:
   - grupos:
-    - prefab: {fileID: -371821416055861526, guid: abdda1972c4df5b438878e02add0e73b, type: 3}
-      quantidade: 5
-    intervalo: 2
-  - grupos:
-    - prefab: {fileID: -371821416055861526, guid: abdda1972c4df5b438878e02add0e73b, type: 3}
-      quantidade: 6
     - prefab: {fileID: 2757840650301293402, guid: fdf236c3692f43641be3a318c616497a, type: 3}
-      quantidade: 3
+      quantidade: 5
     intervalo: 1.5
   - grupos:
     - prefab: {fileID: -371821416055861526, guid: abdda1972c4df5b438878e02add0e73b, type: 3}
-      quantidade: 6
+      quantidade: 10
+    - prefab: {fileID: 2757840650301293402, guid: fdf236c3692f43641be3a318c616497a, type: 3}
+      quantidade: 15
+    intervalo: 1.3
+  - grupos:
+    - prefab: {fileID: -371821416055861526, guid: abdda1972c4df5b438878e02add0e73b, type: 3}
+      quantidade: 15
+    - prefab: {fileID: 2757840650301293402, guid: fdf236c3692f43641be3a318c616497a, type: 3}
+      quantidade: 20
     - prefab: {fileID: 3444891132807378823, guid: dbfe90bd373835347bb6bcf33fad0c35, type: 3}
-      quantidade: 2
-    intervalo: 1.5
-  pausaEntreWaves: 5
+      quantidade: 15
+    intervalo: 1
+  pausaEntreWaves: 10
   tamanhoMapa: {x: 11, y: 11}
 --- !u!1001 &7146969460150196194
 PrefabInstance:
