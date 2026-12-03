@@ -22,7 +22,8 @@ namespace TowerDefense
 
         [SerializeField] private Wave[] waves;
         [SerializeField] private float pausaEntreWaves = 5f;
-        [SerializeField] private Vector2 tamanhoMapa = new Vector2(11, 11);
+        [SerializeField] private Rota[] rotas;
+        [SerializeField] private float tempoAviso = 2f; // tempo da rota acesa antes do inimigo nascer
 
         private IEnumerator Start()
         {
@@ -36,11 +37,13 @@ namespace TowerDefense
                     {
                         if (TDManager.Instance.Terminou) yield break;
 
-                        SpawnarInimigo(grupo.prefab);
+                        Rota rota = rotas[Random.Range(0, rotas.Length)];
+                        StartCoroutine(SpawnarPelaRota(grupo.prefab, rota));
                         yield return new WaitForSeconds(wave.intervalo);
                     }
                 }
 
+                yield return new WaitForSeconds(tempoAviso);
                 // os inimigos são filhos do spawner: espera todos morrerem
                 while (transform.childCount > 0)
                     yield return null;
@@ -49,44 +52,15 @@ namespace TowerDefense
             TDManager.Instance.Vencer();
         }
 
-        private void SpawnarInimigo(Enemy prefab)
+        private IEnumerator SpawnarPelaRota(Enemy prefab, Rota rota)
         {
-            float metadeLargura = tamanhoMapa.x / 2;
-            float metadeAltura = tamanhoMapa.y / 2;
+            rota.Acender();
+            yield return new WaitForSeconds(tempoAviso);
 
-            float x;
-            float y;
-            int borda = UnityEngine.Random.Range(0, 4);
+            if (TDManager.Instance.Terminou) yield break;
 
-            if (borda == 0) // cima
-            {
-                x = UnityEngine.Random.Range(-metadeLargura, metadeLargura);
-                y = metadeAltura;
-            }
-            else if (borda == 1) // baixo
-            {
-                x = UnityEngine.Random.Range(-metadeLargura, metadeLargura);
-                y = -metadeAltura;
-            }
-            else if (borda == 2) // esquerda
-            {
-                x = -metadeLargura;
-                y = UnityEngine.Random.Range(-metadeAltura, metadeAltura);
-            }
-            else // direita
-            {
-                x = metadeLargura;
-                y = UnityEngine.Random.Range(-metadeAltura, metadeAltura);
-            }
-
-            Vector3 posicao = transform.position + new Vector3(x, y, 0);
-            Instantiate(prefab, posicao, Quaternion.identity, transform);
-        }
-
-        // desenha o retângulo de onde os inimigos nascem
-        private void OnDrawGizmosSelected()
-        {
-            Gizmos.DrawWireCube(transform.position, tamanhoMapa);
+            Enemy inimigo = Instantiate(prefab, rota.PontoSpawn.position, Quaternion.identity, transform);
+            inimigo.DefinirRota(rota);
         }
     }
 }
