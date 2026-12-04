@@ -8,23 +8,27 @@ namespace TowerDefense
         [SerializeField] private Transform pontoSpawn;
         [SerializeField] private Color corApagada = new Color(1f, 1f, 1f, 0.2f);
         [SerializeField] private Transform[] caminho; // curvas da rota
+        [SerializeField] private Slot slot;           // slot ligado na rota pelo conector
+        [SerializeField] private Transform conector;
 
         public Transform[] Caminho => caminho;
         public Transform PontoSpawn => pontoSpawn;
+        public Slot Slot => slot;
+        public Transform Conector => conector;
 
-        private SpriteRenderer sprite;
+        private SpriteRenderer[] sprites; // a rota e o conector
         private int inimigosVindo;
 
         private void Awake()
         {
-            sprite = GetComponent<SpriteRenderer>();
-            sprite.color = corApagada;
+            sprites = GetComponentsInChildren<SpriteRenderer>();
+            MudarCor(corApagada);
         }
 
         public void Acender()
         {
             inimigosVindo++;
-            sprite.color = Color.white;
+            MudarCor(Color.white);
         }
 
         public void Apagar()
@@ -34,8 +38,14 @@ namespace TowerDefense
             if (inimigosVindo <= 0)
             {
                 inimigosVindo = 0;
-                sprite.color = corApagada;
+                MudarCor(corApagada);
             }
+        }
+
+        private void MudarCor(Color cor)
+        {
+            foreach (SpriteRenderer sprite in sprites)
+                sprite.color = cor;
         }
 
         private void OnDrawGizmos()

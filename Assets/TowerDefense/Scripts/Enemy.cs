@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace TowerDefense
 {
-    // vírus: segue a rota, para nas torres que estão no caminho e fica causando dano até morrer
+    // vírus: segue a rota; se o slot ligado nela tiver torre, ataca a torre, senão vai pra torre central
     public class Enemy : MonoBehaviour
     {
         [SerializeField] private int vida = 3;
@@ -18,6 +18,8 @@ namespace TowerDefense
         private Rota rota;
         private int pontoAtual;
         private float tempoAtaque;
+        private Slot slotAlvo;        // slot da rota que tem torre: ataca ela
+        private bool passouConector;  // já decidiu se entra no slot ou segue
 
         private void Start()
         {
@@ -30,13 +32,22 @@ namespace TowerDefense
         {
             if (TDManager.Instance.Terminou) return;
 
-            // tem uma torre funcionando perto: para e ataca ela
-            Defender defender = DefenderMaisProximo();
-            if (defender != null && Distancia(defender.transform.position) <= distanciaAtaque)
+            // atacando a torre do slot ligado na rota
+            if (slotAlvo != null)
             {
-                if (PodeAtacar())
-                    defender.TomarDano(dano);
-                return;
+                Defender defender = slotAlvo.Torre;
+
+                if (defender != null && !defender.Quebrada)
+                {
+                    if (Distancia(defender.transform.position) > distanciaAtaque)
+                        Andar(defender.transform.position);
+                    else if (PodeAtacar())
+                        defender.TomarDano(dano);
+                    return;
+                }
+
+                // a torre quebrou: volta pra rota e segue pro centro
+                slotAlvo = null;
             }
 
             // ainda na rota: vai de ponto em ponto
@@ -46,6 +57,15 @@ namespace TowerDefense
 
                 if (Distancia(rota.Caminho[pontoAtual].position) < 0.05f)
                     pontoAtual++;
+
+                // chegou no conector: se o slot tiver torre funcionando, vai atacar ela
+                if (!passouConector && rota.Conector != null && Distancia(rota.Conector.position) < 0.35f)
+                {
+                    passouConector = true;
+
+                    if (rota.Slot != null && rota.Slot.Torre != null && !rota.Slot.Torre.Quebrada)
+                        slotAlvo = rota.Slot;
+                }
                 return;
             }
 
@@ -75,26 +95,6 @@ namespace TowerDefense
 
             tempoAtaque = 0f;
             return true;
-        }
-
-        private Defender DefenderMaisProximo()
-        {
-            Defender maisProximo = null;
-            float menorDistancia = Mathf.Infinity;
-
-            foreach (Defender defender in FindObjectsOfType<Defender>())
-            {
-                if (defender.Quebrada) continue;
-
-                float distancia = Distancia(defender.transform.position);
-                if (distancia < menorDistancia)
-                {
-                    menorDistancia = distancia;
-                    maisProximo = defender;
-                }
-            }
-
-            return maisProximo;
         }
 
         // distância só em x e y

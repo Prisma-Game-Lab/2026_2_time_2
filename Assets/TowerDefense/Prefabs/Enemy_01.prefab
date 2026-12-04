@@ -162,9 +162,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73e2a938afe1942438cecb800f8fd3d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vida: 5
-  velocidade: 2.5
-  dano: 15
+  vida: 8
+  velocidade: 1.8
+  dano: 2
+  intervaloAtaque: 1
   distanciaAtaque: 0.8
   barraVida: {fileID: 755803184441410918}
   recompensa: 5
