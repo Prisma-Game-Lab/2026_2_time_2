@@ -17,7 +17,8 @@ namespace TowerDefense
         [SerializeField] private Color corQuebrada = new Color(0.35f, 0.35f, 0.35f, 1f);
         [SerializeField] private Color corAlerta = new Color(0.55f, 0.15f, 0.15f, 1f);
         [SerializeField] private int custo = 50;
-        
+        [SerializeField] private GameObject iconeUpgrade; // seta ao lado da torre quando dá pra melhorar
+
         public int Custo => custo;
         public int CustoConserto => custo / 2;
         private int vidaMaxima;
@@ -44,6 +45,14 @@ namespace TowerDefense
         private void Update()
         {
             if (TDManager.Instance.Terminou) return;
+
+            // mostra a seta só quando tem próximo nível, a torre funciona e tem dinheiro
+            if (iconeUpgrade != null)
+            {
+                bool podeMelhorar = proximoNivel != null && !Quebrada && TDManager.Instance.PodePagar(proximoNivel.Custo);
+                iconeUpgrade.SetActive(podeMelhorar);
+            }
+
             // pisca entre cinza e vermelho até alguém consertar
             if (Quebrada)
             {

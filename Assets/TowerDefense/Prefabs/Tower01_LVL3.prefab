@@ -136,12 +136,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   prefabBala: {fileID: -6607105469289319954, guid: ab6de190000f734419b6d123fe3be572, type: 3}
-  alcance: 4
-  intervaloTiro: 0.3
-  dano: 8
+  alcance: 4.5
+  intervaloTiro: 0.35
+  dano: 5
   proximoNivel: {fileID: 0}
-  vida: 80
+  vida: 70
   corQuebrada: {r: 0.35, g: 0.35, b: 0.35, a: 1}
+  corAlerta: {r: 0.55, g: 0.15, b: 0.15, a: 1}
   custo: 90
 --- !u!95 &-8695300589290992308
 Animator:

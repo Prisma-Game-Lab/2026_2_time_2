@@ -50,7 +50,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   telaVitoria: {fileID: 7145398384380549459}
   telaDerrota: {fileID: 1920744840183374347}
-  dinheiroInicial: 120
+  dinheiroInicial: 100
   contadorDinheiro: {fileID: 5344491701259280997}
 --- !u!1 &564785331305740639
 GameObject:
@@ -122,7 +122,17 @@ MonoBehaviour:
   - {fileID: -1438505446, guid: 258ff66d0fa6dce4ebe4d9b5a80e8a9c, type: 3}
   - {fileID: -2000751047, guid: 258ff66d0fa6dce4ebe4d9b5a80e8a9c, type: 3}
   proporcaoDigito: 0.5555556
-  quadrosMoeda: []
+  quadrosMoeda:
+  - {fileID: -500807138, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -2133111141, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: 1696904808, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -682956722, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: 198104943, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -844447552, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -1684549992, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -1000373904, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: 1077810402, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -1008218483, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
   fpsMoeda: 10
   tamanhoMoeda: 16
   espacoMoeda: 2
@@ -409,7 +419,17 @@ MonoBehaviour:
   - {fileID: -1438505446, guid: 258ff66d0fa6dce4ebe4d9b5a80e8a9c, type: 3}
   - {fileID: -2000751047, guid: 258ff66d0fa6dce4ebe4d9b5a80e8a9c, type: 3}
   proporcaoDigito: 0.5555556
-  quadrosMoeda: []
+  quadrosMoeda:
+  - {fileID: -500807138, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -2133111141, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: 1696904808, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -682956722, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: 198104943, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -844447552, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -1684549992, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -1000373904, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: 1077810402, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -1008218483, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
   fpsMoeda: 10
   tamanhoMoeda: 16
   espacoMoeda: 2
@@ -1301,7 +1321,17 @@ MonoBehaviour:
   - {fileID: -1438505446, guid: 258ff66d0fa6dce4ebe4d9b5a80e8a9c, type: 3}
   - {fileID: -2000751047, guid: 258ff66d0fa6dce4ebe4d9b5a80e8a9c, type: 3}
   proporcaoDigito: 0.5555556
-  quadrosMoeda: []
+  quadrosMoeda:
+  - {fileID: -500807138, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -2133111141, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: 1696904808, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -682956722, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: 198104943, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -844447552, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -1684549992, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -1000373904, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: 1077810402, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
+  - {fileID: -1008218483, guid: 244589027b7d24e4999c7d610c181eb1, type: 3}
   fpsMoeda: 10
   tamanhoMoeda: 16
   espacoMoeda: 2
