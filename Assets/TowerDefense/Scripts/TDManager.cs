@@ -1,6 +1,6 @@
 using System;
-using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace TowerDefense
 {
@@ -16,7 +16,13 @@ namespace TowerDefense
 
         [SerializeField] private GameObject telaVitoria;
         [SerializeField] private GameObject telaDerrota;
-        [SerializeField] private TextMeshProUGUI textoContagem; // "Wave vai começar em 3..."
+
+        [Header("Contagem antes da wave")]
+        [SerializeField] private GameObject contagem;          // "NOVA HORDA" + número + alertas
+        [SerializeField] private ContadorNumero numeroContagem;
+        [SerializeField] private Image[] alertas;
+        [SerializeField] private Sprite alertaQuadro1;
+        [SerializeField] private Sprite alertaQuadro2;
 
         public bool Terminou { get; private set; }
 
@@ -59,15 +65,23 @@ namespace TowerDefense
         }
 
         // o spawner chama isso a cada segundo da contagem
-        public void MostrarContagem(string texto)
+        public void MostrarContagem(int segundos)
         {
-            textoContagem.text = texto;
-            textoContagem.gameObject.SetActive(true);
+            contagem.SetActive(true);
+            numeroContagem.Mostrar(segundos);
+
+            // troca o quadro do alerta a cada segundo, pra ele piscar
+            Sprite quadro = alertaQuadro1;
+            if (segundos % 2 == 0)
+                quadro = alertaQuadro2;
+
+            foreach (Image alerta in alertas)
+                alerta.sprite = quadro;
         }
 
         public void EsconderContagem()
         {
-            textoContagem.gameObject.SetActive(false);
+            contagem.SetActive(false);
         }
 
         public void Vencer()

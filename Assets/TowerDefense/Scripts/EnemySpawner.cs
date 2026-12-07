@@ -27,17 +27,14 @@ namespace TowerDefense
 
         private IEnumerator Start()
         {
-            int numeroWave = 0;
-
             foreach (Wave wave in waves)
             {
-                numeroWave++;
                 yield return new WaitForSeconds(pausaEntreWaves);
 
                 // contagem antes da wave: 3... 2... 1...
                 for (int segundos = 3; segundos > 0; segundos--)
                 {
-                    TDManager.Instance.MostrarContagem("Wave " + numeroWave + " vai começar em\n" + segundos + "...");
+                    TDManager.Instance.MostrarContagem(segundos);
                     yield return new WaitForSeconds(1f);
                 }
                 TDManager.Instance.EsconderContagem();
