@@ -136,7 +136,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee96b7e85cb5fca468ac04b5d28ad2f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefabBala: {fileID: -6607105469289319954, guid: ec885b5ba1be4bf4d8e66694bd49e433, type: 3}
+  prefabBala: {fileID: -6607105469289319954, guid: 1dd2a03b2afd4536ba65e62d5161e542, type: 3}
   alcance: 4
   intervaloTiro: 1.5
   dano: 7

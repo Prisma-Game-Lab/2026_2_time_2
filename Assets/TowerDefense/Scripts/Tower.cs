@@ -17,15 +17,14 @@ namespace TowerDefense
 
         public void TomarDano(int quantidade)
         {
-            if (vida <= 0)
-                TDManager.Instance.Perder();
+            if (vida <= 0) return;
 
             vida -= quantidade;
             barraVida.Atualizar(vida, vidaMaxima);
-            Debug.Log($"Torre: {vida} de vida");
 
+            // a vida acabou: perdeu na hora
             if (vida <= 0)
-                Debug.Log("Torre destruída");
+                TDManager.Instance.Perder();
         }
 
         [ContextMenu("Tomar 5 de dano")]

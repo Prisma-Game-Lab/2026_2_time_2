@@ -9,8 +9,20 @@ namespace TowerDefense
         [SerializeField] private float velocidade = 8f;
         [SerializeField] private Impact prefabImpacto;
 
+        [Header("Energia")]
+        [SerializeField] private int danoChoque;               // maior que 0: dano por segundo depois do tiro
+        [SerializeField] private float duracaoChoque = 3f;
+        [SerializeField] private int ricochetes;               // quantos inimigos a mais o tiro acerta
+        [SerializeField] private float alcanceRicochete = 2f;
+
+        [Header("Ventoinha")]
+        [SerializeField] private float fatorLentidao = 1f;     // menor que 1: deixa devagar (0.5 = metade)
+        [SerializeField] private float duracaoLentidao = 2f;
+        [SerializeField] private float recuo;                  // maior que 0: empurra o inimigo pra trás
+
         private Enemy alvo;
         private int dano;
+        private List<Enemy> atingidos = new List<Enemy>();
 
         public void Iniciar(Enemy novoAlvo, int novoDano)
         {
@@ -33,10 +45,59 @@ namespace TowerDefense
 
             if (Vector3.Distance(transform.position, destino) < 0.2f)
             {
-                alvo.TomarDano(dano);
+                Acertar(alvo);
                 Instantiate(prefabImpacto, transform.position, Quaternion.identity, transform.parent);
+
+                // ricochete: pula pro próximo inimigo perto
+                if (atingidos.Count <= ricochetes)
+                {
+                    Enemy proximo = ProximoAlvo();
+                    if (proximo != null)
+                    {
+                        alvo = proximo;
+                        return;
+                    }
+                }
+
                 Destroy(gameObject);
             }
+        }
+
+        private void Acertar(Enemy inimigo)
+        {
+            atingidos.Add(inimigo);
+            inimigo.TomarDano(dano);
+
+            if (danoChoque > 0)
+                inimigo.AplicarChoque(danoChoque, duracaoChoque);
+
+            if (fatorLentidao < 1f)
+                inimigo.AplicarLentidao(fatorLentidao, duracaoLentidao);
+
+            if (recuo > 0f)
+                inimigo.Recuar(recuo);
+        }
+
+        // o inimigo mais perto que ainda não levou esse tiro
+        private Enemy ProximoAlvo()
+        {
+            Enemy maisPerto = null;
+            float menorDistancia = alcanceRicochete;
+
+            foreach (Enemy inimigo in FindObjectsOfType<Enemy>())
+            {
+                if (atingidos.Contains(inimigo)) continue;
+
+                float distancia = Vector3.Distance(transform.position, inimigo.transform.position);
+
+                if (distancia <= menorDistancia)
+                {
+                    menorDistancia = distancia;
+                    maisPerto = inimigo;
+                }
+            }
+
+            return maisPerto;
         }
     }
 }

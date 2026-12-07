@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 namespace TowerDefense
@@ -15,6 +16,7 @@ namespace TowerDefense
 
         [SerializeField] private GameObject telaVitoria;
         [SerializeField] private GameObject telaDerrota;
+        [SerializeField] private TextMeshProUGUI textoContagem; // "Wave vai começar em 3..."
 
         public bool Terminou { get; private set; }
 
@@ -54,6 +56,18 @@ namespace TowerDefense
             Dinheiro = valor;
             contadorDinheiro.Mostrar(Dinheiro);
             DinheiroMudou?.Invoke(Dinheiro);
+        }
+
+        // o spawner chama isso a cada segundo da contagem
+        public void MostrarContagem(string texto)
+        {
+            textoContagem.text = texto;
+            textoContagem.gameObject.SetActive(true);
+        }
+
+        public void EsconderContagem()
+        {
+            textoContagem.gameObject.SetActive(false);
         }
 
         public void Vencer()
