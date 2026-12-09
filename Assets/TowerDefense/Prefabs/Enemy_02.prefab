@@ -173,6 +173,8 @@ MonoBehaviour:
   kamikaze: 1
   alcanceKamikaze: 2.5
   efeitoExplosao: {fileID: 3057043366586140631, guid: cc5725ccff1cbbd4eae2f0027ee4cac3, type: 3}
+  corChoque: {r: 1, g: 0.95, b: 0.4, a: 1}
+  corLento: {r: 0.55, g: 0.8, b: 1, a: 1}
 --- !u!1001 &3408260782339436371
 PrefabInstance:
   m_ObjectHideFlags: 0

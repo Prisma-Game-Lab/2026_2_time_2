@@ -168,7 +168,7 @@ MonoBehaviour:
   duracaoChoque: 3
   ricochetes: 0
   alcanceRicochete: 2
-  fatorLentidao: 0.5
+  fatorLentidao: 1
   duracaoLentidao: 2
   recuo: 0.4
 --- !u!95 &-6404452845560579171

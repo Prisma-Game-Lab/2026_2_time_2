@@ -164,7 +164,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   velocidade: 8
   prefabImpacto: {fileID: 3057043366586140631, guid: cc5725ccff1cbbd4eae2f0027ee4cac3, type: 3}
-  danoChoque: 2
+  danoChoque: 0
   duracaoChoque: 3
   ricochetes: 2
   alcanceRicochete: 2

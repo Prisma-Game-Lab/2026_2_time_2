@@ -15,6 +15,20 @@ namespace TowerDefense
         public void OnPointerClick(PointerEventData eventData)
         {
             if (TDManager.Instance.Terminou) return;
+
+            // clicou na torre central: compra mais vida
+            Tower torre = FindObjectOfType<Tower>();
+            Vector2 posicao = TelaParaMundo(eventData.position);
+            if (torre != null && Vector2.Distance(torre.transform.position, posicao) < 0.7f)
+            {
+                if (torre.PodeMelhorar && TDManager.Instance.Gastar(torre.CustoUpgrade))
+                {
+                    torre.Melhorar();
+                    Instantiate(efeitoUpgrade, torre.transform.position + deslocamentoEfeito, Quaternion.identity, torre.transform.parent);
+                }
+                return;
+            }
+
             Slot slot = SlotEm(eventData.position);
             if (slot == null || slot.Torre == null) return;
 
