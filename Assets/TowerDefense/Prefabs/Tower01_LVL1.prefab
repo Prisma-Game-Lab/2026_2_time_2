@@ -146,6 +146,9 @@ MonoBehaviour:
   corAlerta: {r: 0.55, g: 0.15, b: 0.15, a: 1}
   custo: 50
   iconeUpgrade: {fileID: 7787300153152813140}
+  nome: Tesla
+  nivel: 1
+  descricaoPassiva: "Tiro el\xE9trico b\xE1sico."
 --- !u!95 &8518882019134496360
 Animator:
   serializedVersion: 5

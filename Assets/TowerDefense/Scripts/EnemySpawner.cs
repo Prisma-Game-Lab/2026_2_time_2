@@ -31,6 +31,14 @@ namespace TowerDefense
             {
                 yield return new WaitForSeconds(pausaEntreWaves);
 
+                // contagem antes da wave: 3... 2... 1...
+                for (int segundos = 3; segundos > 0; segundos--)
+                {
+                    TDManager.Instance.MostrarContagem(segundos);
+                    yield return new WaitForSeconds(1f);
+                }
+                TDManager.Instance.EsconderContagem();
+
                 foreach (GrupoInimigos grupo in wave.grupos)
                 {
                     for (int i = 0; i < grupo.quantidade; i++)

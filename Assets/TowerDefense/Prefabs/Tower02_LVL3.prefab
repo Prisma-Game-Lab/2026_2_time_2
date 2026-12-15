@@ -135,7 +135,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee96b7e85cb5fca468ac04b5d28ad2f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  prefabBala: {fileID: -6607105469289319954, guid: ab6de190000f734419b6d123fe3be572, type: 3}
+  prefabBala: {fileID: -6607105469289319954, guid: 82dfde9e83e244f2aa12b38163724149, type: 3}
   alcance: 5
   intervaloTiro: 1.1
   dano: 21
@@ -144,6 +144,9 @@ MonoBehaviour:
   corQuebrada: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   corAlerta: {r: 0.55, g: 0.15, b: 0.15, a: 1}
   custo: 110
+  nome: Cooler
+  nivel: 3
+  descricaoPassiva: "Empurr\xE3o: o tiro empurra o v\xEDrus para tr\xE1s na rota. Substitui a lentid\xE3o."
 --- !u!95 &-8695300589290992308
 Animator:
   serializedVersion: 5
