@@ -17,6 +17,9 @@ namespace TowerDefense
 
         public bool PodeMelhorar => upgradesFeitos < custosUpgrade.Length;
         public int CustoUpgrade => custosUpgrade[upgradesFeitos];
+        public int VidaMaxima => vidaMaxima;
+        public int VidaPorUpgrade => vidaPorUpgrade;
+        public int Nivel => upgradesFeitos + 1;
 
         private void Start()
         {

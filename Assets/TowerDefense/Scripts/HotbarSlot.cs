@@ -25,6 +25,10 @@ namespace TowerDefense
         private void OnEnable()
         {
             TDManager.DinheiroMudou += AtualizarDisponivel;
+
+            // a hotbar pode ter ficado escondida enquanto o dinheiro mudava
+            if (TDManager.Instance != null)
+                AtualizarDisponivel(TDManager.Instance.Dinheiro);
         }
 
         private void OnDisable()

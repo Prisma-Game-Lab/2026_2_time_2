@@ -146,6 +146,9 @@ MonoBehaviour:
   corAlerta: {r: 0.55, g: 0.15, b: 0.15, a: 1}
   custo: 80
   iconeUpgrade: {fileID: 1021841658146415077}
+  nome: Cooler
+  nivel: 2
+  descricaoPassiva: "Lentid\xE3o: o v\xEDrus atingido anda 50% mais devagar por 2s."
 --- !u!95 &1373035226565619759
 Animator:
   serializedVersion: 5

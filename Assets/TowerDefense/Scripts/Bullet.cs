@@ -52,7 +52,13 @@ namespace TowerDefense
             if (Vector3.Distance(transform.position, destino) < 0.2f)
             {
                 Acertar(alvo);
-                Instantiate(prefabImpacto, transform.position, Quaternion.identity, transform.parent);
+
+                // o efeito gruda no vírus e anda junto com ele;
+                // se o tiro matou, fica solto no mapa pra não sumir junto
+                if (alvo.Morto)
+                    Instantiate(prefabImpacto, alvo.transform.position, Quaternion.identity, transform.parent);
+                else
+                    Instantiate(prefabImpacto, alvo.transform.position, Quaternion.identity, alvo.transform);
 
                 // ricochete: pula pro próximo inimigo perto
                 if (atingidos.Count <= ricochetes)

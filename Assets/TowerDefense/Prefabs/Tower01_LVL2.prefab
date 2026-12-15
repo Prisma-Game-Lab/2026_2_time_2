@@ -146,6 +146,9 @@ MonoBehaviour:
   corAlerta: {r: 0.55, g: 0.15, b: 0.15, a: 1}
   custo: 60
   iconeUpgrade: {fileID: 7961039460535529484}
+  nome: Tesla
+  nivel: 2
+  descricaoPassiva: "Choque: o v\xEDrus atingido leva 2 de dano por segundo durante 3s."
 --- !u!95 &1373035226565619759
 Animator:
   serializedVersion: 5

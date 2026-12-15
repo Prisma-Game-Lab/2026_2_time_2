@@ -237,6 +237,8 @@ namespace TowerDefense
             return Vector2.Distance(transform.position, posicao);
         }
 
+        public bool Morto => vida <= 0;
+
         public void TomarDano(int quantidade)
         {
             if (vida <= 0) return;

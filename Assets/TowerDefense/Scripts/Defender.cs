@@ -19,8 +19,31 @@ namespace TowerDefense
         [SerializeField] private int custo = 50;
         [SerializeField] private GameObject iconeUpgrade; // seta ao lado da torre quando dá pra melhorar
 
+        [Header("Painel de upgrade")]
+        [SerializeField] private string nome = "Torre"; // aparece no título do painel
+        [SerializeField] private int nivel = 1;
+        [TextArea]
+        [SerializeField] private string descricaoPassiva; // o que esse nível ganha, aparece no painel antes de comprar
+
         public int Custo => custo;
         public int CustoConserto => custo / 2;
+        public int Dano => dano;
+        public float Alcance => alcance;
+        public float IntervaloTiro => intervaloTiro;
+        public string DescricaoPassiva => descricaoPassiva;
+        public string Nome => nome;
+        public int Nivel => nivel;
+
+        // vida cheia da torre (no prefab ainda não teve Awake, então usa a vida do Inspector)
+        public int VidaTotal
+        {
+            get
+            {
+                if (vidaMaxima > 0)
+                    return vidaMaxima;
+                return vida;
+            }
+        }
         private int vidaMaxima;
         private float tempo;
         private BarraVida barraVida;

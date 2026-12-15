@@ -146,6 +146,9 @@ MonoBehaviour:
   corAlerta: {r: 0.55, g: 0.15, b: 0.15, a: 1}
   custo: 70
   iconeUpgrade: {fileID: 5610980931249430374}
+  nome: Cooler
+  nivel: 1
+  descricaoPassiva: "Rajada de vento b\xE1sica."
 --- !u!95 &8518882019134496360
 Animator:
   serializedVersion: 5
