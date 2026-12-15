@@ -15,8 +15,7 @@ namespace TowerDefense
 
         [Header("Tipo")]
         [SerializeField] private bool ignoraTorres;              // tanque: vai direto pra torre central
-        [SerializeField] private bool kamikaze;                  // explode na torre mais próxima
-        [SerializeField] private float alcanceKamikaze = 2.5f;   // distância em que ele enxerga uma torre
+        [SerializeField] private bool kamikaze;                  // explode na primeira torre do caminho
         [SerializeField] private Impact efeitoExplosao;
 
         [Header("Cores dos efeitos")]
@@ -30,6 +29,7 @@ namespace TowerDefense
         private float tempoAtaque;
         private Slot slotAlvo;        // slot da rota que tem torre: ataca ela
         private bool passouConector;  // já decidiu se entra no slot ou segue
+        private bool voltandoProConector; // a torre do slot quebrou: volta pra rota pelo conector
         private SpriteRenderer sprite;
 
         // choque: perde vida a cada segundo enquanto durar
@@ -55,24 +55,6 @@ namespace TowerDefense
 
             AtualizarEfeitos();
 
-            // kamikaze: se tiver uma torre funcionando perto, corre até ela e explode
-            if (kamikaze)
-            {
-                Defender perto = DefenderMaisPerto();
-
-                if (perto != null)
-                {
-                    Andar(perto.transform.position);
-
-                    if (Distancia(perto.transform.position) <= distanciaAtaque)
-                    {
-                        perto.TomarDano(dano);
-                        Explodir();
-                    }
-                    return;
-                }
-            }
-
             // atacando a torre do slot ligado na rota
             if (slotAlvo != null)
             {
@@ -81,14 +63,35 @@ namespace TowerDefense
                 if (defender != null && !defender.Quebrada)
                 {
                     if (Distancia(defender.transform.position) > distanciaAtaque)
+                    {
                         Andar(defender.transform.position);
-                    else if (PodeAtacar())
+                    }
+                    else if (kamikaze)
+                    {
+                        // kamikaze: bate uma vez só e explode
                         defender.TomarDano(dano);
+                        Explodir();
+                    }
+                    else if (PodeAtacar())
+                    {
+                        defender.TomarDano(dano);
+                    }
                     return;
                 }
 
-                // a torre quebrou: volta pra rota e segue pro centro
+                // a torre quebrou: volta pro conector e segue a rota
                 slotAlvo = null;
+                voltandoProConector = true;
+            }
+
+            // saiu da rota pra atacar o slot: primeiro volta pro conector
+            if (voltandoProConector)
+            {
+                Andar(rota.Conector.position);
+
+                if (Distancia(rota.Conector.position) < 0.05f)
+                    voltandoProConector = false;
+                return;
             }
 
             // ainda na rota: vai de ponto em ponto
@@ -100,12 +103,12 @@ namespace TowerDefense
                     pontoAtual++;
 
                 // chegou no conector: se o slot tiver torre funcionando, vai atacar ela
-                // (o tanque e o kamikaze não param aqui)
+                // (o tanque não para aqui)
                 if (!passouConector && rota.Conector != null && Distancia(rota.Conector.position) < 0.35f)
                 {
                     passouConector = true;
 
-                    if (!ignoraTorres && !kamikaze && rota.Slot != null && rota.Slot.Torre != null && !rota.Slot.Torre.Quebrada)
+                    if (!ignoraTorres && rota.Slot != null && rota.Slot.Torre != null && !rota.Slot.Torre.Quebrada)
                         slotAlvo = rota.Slot;
                 }
                 return;
@@ -127,28 +130,6 @@ namespace TowerDefense
 
             if (PodeAtacar())
                 torre.TomarDano(dano);
-        }
-
-        // a torre funcionando mais perto, dentro do alcance do kamikaze
-        private Defender DefenderMaisPerto()
-        {
-            Defender maisPerto = null;
-            float menorDistancia = alcanceKamikaze;
-
-            foreach (Defender defender in FindObjectsOfType<Defender>())
-            {
-                if (defender.Quebrada) continue;
-
-                float distancia = Distancia(defender.transform.position);
-
-                if (distancia <= menorDistancia)
-                {
-                    menorDistancia = distancia;
-                    maisPerto = defender;
-                }
-            }
-
-            return maisPerto;
         }
 
         // explodiu: some sem dar dinheiro
@@ -210,11 +191,20 @@ namespace TowerDefense
             tempoLento = duracao;
         }
 
-        // ventoinha: empurra o vírus pra trás
+        // ventoinha: empurra o vírus pra trás, sempre pelo caminho que ele veio
         public void Recuar(float distancia)
         {
-            // ainda na rota: volta em direção ao ponto anterior
-            if (slotAlvo == null && rota != null && pontoAtual < rota.Caminho.Length)
+            if (rota == null) return;
+
+            // atacando o slot ou voltando dele: recua em direção ao conector
+            if (slotAlvo != null || voltandoProConector)
+            {
+                transform.position = Vector3.MoveTowards(transform.position, rota.Conector.position, distancia);
+                return;
+            }
+
+            // na rota: recua até o ponto anterior
+            if (pontoAtual < rota.Caminho.Length)
             {
                 Vector3 anterior = rota.PontoSpawn.position;
                 if (pontoAtual > 0)
@@ -224,13 +214,9 @@ namespace TowerDefense
                 return;
             }
 
-            // fora da rota: vai pra longe de quem ele está atacando
-            Vector3 alvo = torre.transform.position;
-            if (slotAlvo != null && slotAlvo.Torre != null)
-                alvo = slotAlvo.Torre.transform.position;
-
-            Vector3 direcao = (transform.position - alvo).normalized;
-            transform.position = transform.position + direcao * distancia;
+            // já saiu da rota indo pro centro: recua até o último ponto da rota
+            Vector3 ultimo = rota.Caminho[rota.Caminho.Length - 1].position;
+            transform.position = Vector3.MoveTowards(transform.position, ultimo, distancia);
         }
 
         // conta o tempo entre um ataque e outro

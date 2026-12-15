@@ -8,6 +8,7 @@ namespace TowerDefense
     {
         [SerializeField] private float velocidade = 8f;
         [SerializeField] private Impact prefabImpacto;
+        [SerializeField] private float alcanceNovoAlvo = 3f;   // o alvo morreu antes: procura outro até essa distância
 
         [Header("Energia")]
         [SerializeField] private int danoChoque;               // maior que 0: dano por segundo depois do tiro
@@ -32,11 +33,16 @@ namespace TowerDefense
 
         private void Update()
         {
-            // o alvo morreu antes da bala chegar
+            // o alvo morreu antes da bala chegar (outra torre matou): procura outro inimigo perto
             if (alvo == null)
             {
-                Destroy(gameObject);
-                return;
+                alvo = ProximoAlvo(alcanceNovoAlvo);
+
+                if (alvo == null)
+                {
+                    Destroy(gameObject);
+                    return;
+                }
             }
 
             Vector3 destino = alvo.transform.position;
@@ -51,7 +57,7 @@ namespace TowerDefense
                 // ricochete: pula pro próximo inimigo perto
                 if (atingidos.Count <= ricochetes)
                 {
-                    Enemy proximo = ProximoAlvo();
+                    Enemy proximo = ProximoAlvo(alcanceRicochete);
                     if (proximo != null)
                     {
                         alvo = proximo;
@@ -79,10 +85,10 @@ namespace TowerDefense
         }
 
         // o inimigo mais perto que ainda não levou esse tiro
-        private Enemy ProximoAlvo()
+        private Enemy ProximoAlvo(float alcance)
         {
             Enemy maisPerto = null;
-            float menorDistancia = alcanceRicochete;
+            float menorDistancia = alcance;
 
             foreach (Enemy inimigo in FindObjectsOfType<Enemy>())
             {
