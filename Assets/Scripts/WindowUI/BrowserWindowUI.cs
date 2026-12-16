@@ -12,6 +12,7 @@ public class BrowserWindowUI : MonoBehaviour
         public string fakeUrl;
         public Button bookmarkButton;
         public GameObject pagePanel;
+        public VirtualWebsite websiteToLoad;
     }
 
     [Header("Janela Base")]
@@ -55,12 +56,27 @@ public class BrowserWindowUI : MonoBehaviour
     {
         if (index < 0 || index >= bookmarks.Count) return;
 
+        GameObject selectedPanel = bookmarks[index].pagePanel;
+
         for (int i = 0; i < bookmarks.Count; i++)
         {
-            bool isSelected = (i == index);
-            if (bookmarks[i].pagePanel != null)
+            if (bookmarks[i].pagePanel != null && bookmarks[i].pagePanel != selectedPanel)
             {
-                bookmarks[i].pagePanel.SetActive(isSelected);
+                bookmarks[i].pagePanel.SetActive(false);
+            }
+        }
+
+        if (selectedPanel != null)
+        {
+            selectedPanel.SetActive(true);
+
+            if (bookmarks[index].websiteToLoad != null)
+            {
+                CustomWebsiteUI siteUI = selectedPanel.GetComponent<CustomWebsiteUI>();
+                if (siteUI != null)
+                {
+                    siteUI.LoadWebsite(bookmarks[index].websiteToLoad);
+                }
             }
         }
 
