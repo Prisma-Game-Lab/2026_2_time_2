@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemName: "Fam\xEDlia.JPG"
   icon: {fileID: 21300000, guid: fd10c9efd81ea41489bff55f15482a02, type: 3}
-  imageContent: {fileID: 21300000, guid: 9061e125b69187f4385213aebd425231, type: 3}
+  imageContent: {fileID: 21300000, guid: 0a53a7136956f7a468c032df5f58a9a0, type: 3}

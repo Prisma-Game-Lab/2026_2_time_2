@@ -226,6 +226,15 @@ public class OSManager : MonoBehaviour
         openApps[app.windowPrefab] = win;
     }
 
+    public void AddItemToDesktop(VirtualItem newItem)
+    {
+        if (desktopFolder != null && newItem != null && !desktopFolder.contents.Contains(newItem))
+        {
+            desktopFolder.contents.Add(newItem);
+            LoadDesktop(); // Atualiza os ícones na tela imediatamente
+        }
+    }
+
     private void OnDestroy()
     {
         // Libera as cópias criadas em tempo de execução.
