@@ -1616,9 +1616,13 @@ MonoBehaviour:
   windowsContainer: {fileID: 1494717181}
   popupPrefab: {fileID: 3635610691760982755, guid: 0006abede4c3df243a991274770b838b, type: 3}
   adSprites:
-  - {fileID: 21300000, guid: de15d46748913eb4aaa34889897fc0c7, type: 3}
-  - {fileID: 21300000, guid: cb2e65f20a7d6c747a91dc3c396db018, type: 3}
-  - {fileID: 21300000, guid: 097af6e683919d94185b37abea748006, type: 3}
+  - {fileID: 21300000, guid: b006310de3c264640840b72aa9216a1f, type: 3}
+  - {fileID: 21300000, guid: 42ff8e6e9277bfb45bd4e37c4430e492, type: 3}
+  - {fileID: 21300000, guid: 2149dfb3bc2629d40901c8f06490252c, type: 3}
+  - {fileID: 21300000, guid: e0e5e78ad36ed7c48891f0dd085edd44, type: 3}
+  - {fileID: 21300000, guid: e2ec111faec16d74b95f2694bafac04e, type: 3}
+  - {fileID: 21300000, guid: 3593c2d41af1b2441a4c87e7807cb08c, type: 3}
+  - {fileID: 21300000, guid: 0f29c20e9da5fd143b087f506e7d31d6, type: 3}
   minPosition: {x: -600, y: -250}
   maxPosition: {x: 600, y: 250}
 --- !u!4 &879269545
