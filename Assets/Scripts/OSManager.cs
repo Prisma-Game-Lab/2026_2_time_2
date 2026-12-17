@@ -262,11 +262,12 @@ public class OSManager : MonoBehaviour
 
     public void AddItemToDesktop(VirtualItem newItem)
     {
-        if (desktopFolder != null && newItem != null && !desktopFolder.contents.Contains(newItem))
-        {
-            desktopFolder.contents.Add(newItem);
-            LoadDesktop(); // Atualiza os ícones na tela imediatamente
-        }
+        if (newItem == null) return;
+
+        VirtualItem runtimeItem = GetRuntimeCopy(newItem);
+        AddToDesktop(runtimeItem);
+
+        Debug.Log($"Adicionado ao Desktop: {runtimeItem.itemName}");
     }
 
     private void OnDestroy()
