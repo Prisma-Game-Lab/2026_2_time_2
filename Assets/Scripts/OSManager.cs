@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -24,6 +25,15 @@ public class OSManager : MonoBehaviour
     [Tooltip("Ícone dos arquivos criados pelo jogador (ex.: txtPlaceHolder).")]
     [SerializeField] private Sprite newTextFileIcon;
     [SerializeField] private string newTextFileName = "Novo documento";
+
+    [Header("Pastas com senha que soltam popups / TD")]
+    [SerializeField] private AdPopupManager adPopupManager;
+    [Tooltip("App do Tower Defense (TD.asset).")]
+    [SerializeField] private VirtualAppFile appTowerDefense;
+    [Tooltip("Tempo entre um popup e outro, em segundos.")]
+    [SerializeField] private float intervaloPopups = 0.12f;
+    [Tooltip("Tempo depois do último popup até abrir a pasta ou o TD, em segundos.")]
+    [SerializeField] private float esperaDepoisDosPopups = 0.6f;
 
     // Cópia da árvore de arquivos usada durante o jogo. Os assets originais nunca são alterados.
     private VirtualFolder runtimeDesktop;
@@ -173,8 +183,32 @@ public class OSManager : MonoBehaviour
         promptObj.GetComponent<PasswordPromptUI>().Setup(folder, () =>
         {
             RefreshDesktop();          // troca o ícone de cadeado pelo normal
-            onGranted?.Invoke();
+
+            StartCoroutine(AcertouSenha(folder, onGranted));
         });
+    }
+
+    // Faz o que a pasta pede no Inspector: popups e/ou TD. Sem TD, abre a pasta no final.
+    private IEnumerator AcertouSenha(VirtualFolder folder, System.Action abrirPasta)
+    {
+        if (folder.mostrarPopups && adPopupManager != null)
+        {
+            for (int i = 0; i < folder.quantidadePopups; i++)
+            {
+                adPopupManager.SpawnAd();
+                yield return new WaitForSeconds(intervaloPopups);
+            }
+            yield return new WaitForSeconds(esperaDepoisDosPopups);
+        }
+
+        if (folder.abrirTowerDefense && appTowerDefense != null)
+        {
+            OpenApp(appTowerDefense);
+        }
+        else if (abrirPasta != null)
+        {
+            abrirPasta();
+        }
     }
 
     private void OpenTextFile(VirtualTextFile file, bool isNew = false)

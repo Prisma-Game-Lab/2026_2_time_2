@@ -21,3 +21,6 @@ MonoBehaviour:
   password: 14082009
   caseSensitive: 1
   lockedIcon: {fileID: 21300000, guid: 0d412656feeab664b9e95c11864b67c7, type: 3}
+  mostrarPopups: 1
+  quantidadePopups: 12
+  abrirTowerDefense: 1

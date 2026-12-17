@@ -20,6 +20,16 @@ public class VirtualFolder : VirtualItem
     [Tooltip("Opcional: ícone mostrado enquanto a pasta está bloqueada (ex.: pasta com cadeado).")]
     public Sprite lockedIcon;
 
+    [Header("Ao acertar a senha")]
+    [Tooltip("Enche a tela de popups de propaganda.")]
+    public bool mostrarPopups = false;
+
+    [Tooltip("Quantos popups aparecem (só vale se Mostrar Popups estiver marcado).")]
+    public int quantidadePopups = 12;
+
+    [Tooltip("Abre o Tower Defense em vez de abrir a pasta.")]
+    public bool abrirTowerDefense = false;
+
     // Não é salvo no asset: vale só enquanto o jogo está rodando.
     [NonSerialized] public bool unlockedThisSession;
 
