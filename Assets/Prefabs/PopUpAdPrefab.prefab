@@ -240,7 +240,7 @@ RectTransform:
   m_GameObject: {fileID: 3635610691760982755}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.91826016, y: 0.46460867, z: 0.88507}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8349583234804261821}
@@ -305,6 +305,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   adImage: {fileID: 4429353636572616796}
   closeButton: {fileID: 2552866452561547353}
+  larguraMaxima: 380
+  alturaMaxima: 1000
+  alturaBarra: 54
 --- !u!114 &982653748855531921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -351,11 +354,11 @@ RectTransform:
   - {fileID: 5398637957762331138}
   m_Father: {fileID: 5262386304183312653}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 176.16231, y: 513.04}
-  m_SizeDelta: {x: 19.8005, y: 37.088}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 37, y: 37.088013}
+  m_Pivot: {x: 1, y: 1}
 --- !u!222 &4350463667662251545
 CanvasRenderer:
   m_ObjectHideFlags: 0

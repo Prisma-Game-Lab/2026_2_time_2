@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff227a6e2021aba4a968905b4877eacd, type: 3}
+  m_Name: Fotos_Recentes
+  m_EditorClassIdentifier: 
+  itemName: fotos_recentes
+  icon: {fileID: 21300000, guid: 0d412656feeab664b9e95c11864b67c7, type: 3}
+  contents:
+  - {fileID: 11400000, guid: 572c9411eed2e614e9973cc079a00ae8, type: 2}
+  - {fileID: 11400000, guid: 6f67e71f37ec9e44e8e8f89dfe80ffc2, type: 2}
+  - {fileID: 11400000, guid: ae1f219f226d13e458a70a46ade4056c, type: 2}
+  - {fileID: 11400000, guid: 0cd6d3b58aec91e4e9d34471a7f3c2b1, type: 2}
+  isLocked: 0
+  password: 
+  caseSensitive: 1
+  lockedIcon: {fileID: 21300000, guid: 0d412656feeab664b9e95c11864b67c7, type: 3}
+  mostrarPopups: 0
+  quantidadePopups: 12
+  abrirTowerDefense: 0
