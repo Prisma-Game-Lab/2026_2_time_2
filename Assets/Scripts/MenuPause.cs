@@ -135,4 +135,17 @@ public class MenuPause : MonoBehaviour
         // Altera o volume apenas na sessão atual (não salva no disco)
         AudioListener.volume = volume;
     }
+
+    public void SairDoJogo()
+    {
+        // Restaura o tempo e o áudio antes de fechar
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
+
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+    }
 }
